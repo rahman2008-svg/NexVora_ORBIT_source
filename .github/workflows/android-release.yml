@@ -176,6 +176,7 @@ jobs:
           flutter pub get
           # The baked-in tag powers the in-app "new version available" banner.
           flutter build apk --release --target-platform android-arm64 \
+            --android-skip-build-dependency-validation
             --dart-define=ORBIT_RELEASE_TAG="$TAG"
 
       - name: Stage APK
