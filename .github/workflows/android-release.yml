@@ -183,15 +183,15 @@ jobs:
           set -euo pipefail
           mkdir -p dist
           cp flutter/example/build/app/outputs/flutter-apk/app-release.apk \
-             dist/nexvora-orbit-arm64-v8a.apk
-          ( cd dist && sha256sum nexvora-orbit-arm64-v8a.apk > nexvora-orbit-arm64-v8a.apk.sha256 )
+             dist/NexVora-ORBIT.apk
+          ( cd dist && sha256sum NexVora-ORBIT.apk > NexVora-ORBIT.apk.sha256 )
           ls -lh dist
 
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
         with:
           name: nexvora-orbit-apk
-          path: dist/nexvora-orbit-arm64-v8a.apk*
+          path: dist/NexVora-ORBIT.apk*
           if-no-files-found: error
 
       - name: Publish APK to GitHub release
@@ -205,7 +205,7 @@ jobs:
               --notes "Automated NexVora ORBIT Android build." || true
           fi
           gh release upload "$TAG" \
-            dist/nexvora-orbit-arm64-v8a.apk \
-            dist/nexvora-orbit-arm64-v8a.apk.sha256 \
+            dist/NexVora-ORBIT.apk \
+            dist/NexVora-ORBIT.apk.sha256 \
             --clobber
           echo "Uploaded APK to release $TAG"
