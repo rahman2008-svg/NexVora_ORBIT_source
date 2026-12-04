@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import com.android.build.api.dsl.ApplicationExtension
 plugins {
     id("com.android.application")
     id("kotlin-android")
@@ -5,7 +7,7 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-android {
+extensions.configure<ApplicationExtension> {
     namespace = "com.nexvora.orbit"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
@@ -18,9 +20,6 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
-    }
 
     defaultConfig {
         applicationId = "com.nexvora.orbit"
@@ -72,6 +71,12 @@ android {
     }
 }
 
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
+    }
+}
+
 flutter {
     source = "../.."
 }
@@ -97,7 +102,7 @@ val ensureNativeFfi by tasks.registering(Exec::class) {
     workingDir = rootProject.projectDir
     // Expose the SDK so build.sh can locate the NDK if an actual recompile is
     // needed (cache hits don't need it).
-    environment("ANDROID_HOME", android.sdkDirectory.absolutePath)
+    environment("ANDROID_HOME", System.getenv("ANDROID_HOME") ?: System.getenv("ANDROID_SDK_ROOT") ?: "")
     commandLine("bash", script.absolutePath)
 }
 
@@ -112,7 +117,7 @@ val ensureZimFfi by tasks.registering(Exec::class) {
             !System.getProperty("os.name").lowercase().contains("windows")
     }
     workingDir = rootProject.projectDir
-    environment("ANDROID_HOME", android.sdkDirectory.absolutePath)
+    environment("ANDROID_HOME", System.getenv("ANDROID_HOME") ?: System.getenv("ANDROID_SDK_ROOT") ?: "")
     commandLine("bash", script.absolutePath)
 }
 
